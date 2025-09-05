@@ -1,0 +1,47 @@
+state : để cập nhật giá trị theo thời gian thực
+props : kế thừa từ cpn cha, chỉ có thể từ cha -> con
+2 components: class component / function component (function / arow)
+    +> class component : ChildComponent.js
+    +> Function component : FunctionComponent.js
+    (chỉ nên dùng FC khi dùng cùng Hook vì sẽ khó để phát triển code)
+toán tử && : nếu điều kiện trước là true thì sẽ thực thi phần sau && và nếu là false thì sẽ bỏ qua
+    VD: {true && <div><button></div>} -> sẽ tạo 1 button mới
+    {false && <div><button></div>} -> bỏ qua 
+Cách để truyền data từ con lên cha:
+    +> tạo 1 hàm nhận dữ liệu vào ở cha:
+        addNewJob = (job) => {
+            this.setState({
+                arrJobs: [...this.state.arrJobs, job] // thêm job vào arrJobs
+            })
+            console.log('Check job from parent: ', job)
+
+        }
+    +> tạo props để truyền về component con:
+        <AddComponent
+            addNewJob={this.addNewJob} // props gọi đến hàm vừa tạo
+        />
+    +> Thêm job với state
+        this.props.addNewJob({
+                id: Math.floor(Math.random() * 1000),
+                title: this.state.tittle,
+                salary: this.state.salary
+        })
+
+React routers: điều hướng trang, sẽ ko bị load lại trang khi chuyển sang mục khác
+- Dùng Link và NavLink để điều hướng trang
+- Tự tạo 1 HOC tương tự file Color.js : sử dụng cho toàn class
+
+
+-Kết nối với backend: axios
+
+- REDUX :
+ React cần bắn 1 Action cho Redux và Redux sẽ thay đổi State của nó dựa trên action
+
+ + Provider ép React chạy song song với redux:
+     <Provider store={reduxStore}>
+      <App />
+    </Provider>
+ + với store: thùng chứa được nạp từ reduxStore lấy dữ liệu từ createStore(rootReducer):  (const reduxStore = createStore(rootReducer))
+ + rootReducer sẽ trả về state của Redux
+
+ +mapStateToProps() sẽ map dữ liệu từ redux sang react
